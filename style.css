@@ -1,0 +1,84 @@
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Tombol Kategori & Tab Admin Glowing */
+.cat-btn, .admin-tab {
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.cat-btn:hover, .admin-tab:hover {
+  border-color: #2563eb;
+  color: #1e3a8a;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.25);
+}
+
+.cat-btn.active, .admin-tab.active {
+  background-color: #1e3a8a;
+  color: #ffffff;
+  border-color: #1e3a8a;
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.55);
+}
+
+/* Animasi 15 Efek Slider Promosi */
+.promo-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: all 0.7s ease-in-out;
+}
+.promo-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.fx-fade.active { animation: fxFade 0.8s ease forwards; }
+@keyframes fxFade { from { opacity: 0; } to { opacity: 1; } }
+
+.fx-zoom-in.active { animation: fxZoomIn 0.8s ease forwards; }
+@keyframes fxZoomIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+
+.fx-zoom-out.active { animation: fxZoomOut 0.8s ease forwards; }
+@keyframes fxZoomOut { from { opacity: 0; transform: scale(1.15); } to { opacity: 1; transform: scale(1); } }
+
+.fx-slide-left.active { animation: fxSlideLeft 0.7s ease forwards; }
+@keyframes fxSlideLeft { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+
+.fx-slide-right.active { animation: fxSlideRight 0.7s ease forwards; }
+@keyframes fxSlideRight { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+
+.fx-slide-up.active { animation: fxSlideUp 0.7s ease forwards; }
+@keyframes fxSlideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+.fx-slide-down.active { animation: fxSlideDown 0.7s ease forwards; }
+@keyframes fxSlideDown { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: translateY(0); } }
+
+.fx-flip-x.active { animation: fxFlipX 0.8s ease forwards; }
+@keyframes fxFlipX { from { opacity: 0; transform: rotateY(70deg); } to { opacity: 1; transform: rotateY(0); } }
+
+.fx-flip-y.active { animation: fxFlipY 0.8s ease forwards; }
+@keyframes fxFlipY { from { opacity: 0; transform: rotateX(70deg); } to { opacity: 1; transform: rotateX(0); } }
+
+.fx-rotate-in.active { animation: fxRotateIn 0.8s ease forwards; }
+@keyframes fxRotateIn { from { opacity: 0; transform: rotate(-6deg) scale(0.95); } to { opacity: 1; transform: rotate(0) scale(1); } }
+
+.fx-blur-fade.active { animation: fxBlurFade 0.8s ease forwards; }
+@keyframes fxBlurFade { from { opacity: 0; filter: blur(10px); } to { opacity: 1; filter: blur(0); } }
+
+.fx-ken-burns-left.active { animation: fxKenLeft 4s ease-out forwards; }
+@keyframes fxKenLeft { from { opacity: 1; transform: scale(1.1) translateX(2%); } to { opacity: 1; transform: scale(1) translateX(-2%); } }
+
+.fx-ken-burns-right.active { animation: fxKenRight 4s ease-out forwards; }
+@keyframes fxKenRight { from { opacity: 1; transform: scale(1.1) translateX(-2%); } to { opacity: 1; transform: scale(1) translateX(2%); } }
+
+.fx-swing.active { animation: fxSwing 0.8s ease forwards; }
+@keyframes fxSwing { 0% { opacity: 0; transform: rotate(4deg); } 50% { transform: rotate(-2deg); } 100% { opacity: 1; transform: rotate(0); } }
+
+.fx-pulse-bounce.active { animation: fxPulseBounce 0.7s ease forwards; }
+@keyframes fxPulseBounce { 0% { opacity: 0; transform: scale(0.92); } 60% { transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }

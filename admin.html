@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — P.S Percetakan Sulang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- LOGIN PIN OVERLAY -->
+  <div id="admin-login-screen" class="fixed inset-0 bg-blue-950/95 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4 text-center">
+      <div class="mx-auto w-14 h-14 rounded-2xl bg-blue-950 text-white flex items-center justify-center shadow">
+        <i data-lucide="lock" class="w-7 h-7"></i>
+      </div>
+      <div>
+        <h2 class="text-lg font-extrabold text-blue-950">Login Admin</h2>
+        <p class="text-xs text-slate-500 mt-0.5">P.S Percetakan Sulang</p>
+      </div>
+      <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Masukkan PIN Admin" class="w-full text-center tracking-widest font-bold text-lg border border-slate-300 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-600" />
+      <p id="login-error" class="text-xs text-rose-600 font-semibold hidden">PIN salah. Silakan coba lagi.</p>
+      <button id="admin-login-btn" class="w-full bg-blue-900 hover:bg-blue-950 text-white font-bold py-2.5 rounded-xl text-sm transition">Masuk Panel Admin</button>
+      <a href="./index.html" class="block text-xs text-slate-500 hover:text-blue-900 font-semibold pt-1">&larr; Kembali ke Katalog Tamu</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="bg-blue-950 text-white shadow sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="./logo-ps.jpg" onerror="this.style.display='none'" alt="Logo PS" class="w-9 h-9 rounded-lg object-cover border border-white/30 bg-white/10" />
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg leading-tight">Panel Admin</h1>
+          <p class="text-[11px] text-sky-200 hidden sm:block">P.S Percetakan Sulang</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="./index.html" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg font-semibold transition">Lihat Katalog</a>
+        <button id="admin-logout-btn" class="text-xs bg-rose-600 hover:bg-rose-700 px-3 py-1.5 rounded-lg font-semibold transition">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+    <!-- TAB NAVIGASI -->
+    <div class="flex flex-wrap gap-2">
+      <button data-tab="produk" class="admin-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">Kelola Produk</button>
+      <button data-tab="promo" class="admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">Banner &amp; Slider Promo</button>
+      <button data-tab="popup" class="admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">Pop-up Sambutan</button>
+      <button data-tab="pesanan" class="admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">Pesanan Masuk</button>
+    </div>
+
+    <!-- TAB 1: PRODUK -->
+    <section id="tab-produk" class="admin-panel grid lg:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 h-fit">
+        <h3 id="form-prod-title" class="font-extrabold text-blue-950 text-sm">Tambah Produk Baru</h3>
+        <input type="hidden" id="prod-id" />
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Nama Produk</label>
+          <input id="prod-name" type="text" placeholder="Contoh: Spanduk Flexy 280gr" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Kategori</label>
+          <select id="prod-category" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600 bg-white">
+            <option value="Print A3Plus">Print A3Plus</option>
+            <option value="Digital Outdoor">Digital Outdoor</option>
+            <option value="Digital Indoor">Digital Indoor</option>
+            <option value="Percetakan">Percetakan</option>
+            <option value="Reklame">Reklame</option>
+            <option value="Stempel">Stempel</option>
+            <option value="Cutting Stiker Dll">Cutting Stiker Dll</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Harga (Rp)</label>
+          <input id="prod-price" type="number" placeholder="25000" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Deskripsi Singkat</label>
+          <textarea id="prod-desc" rows="2" placeholder="Detail bahan, ukuran, atau minimal order..." class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">URL Gambar (opsional)</label>
+          <input id="prod-image" type="text" placeholder="https://..." class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button id="save-prod-btn" class="flex-1 bg-blue-900 hover:bg-blue-950 text-white font-bold py-2.5 rounded-xl text-xs transition">Simpan Produk</button>
+          <button id="reset-prod-btn" class="px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 rounded-xl text-xs transition">Batal</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-blue-950 text-sm">Daftar Produk (<span id="admin-prod-count">0</span>)</h3>
+        </div>
+        <div id="admin-prod-list" class="space-y-2.5 max-h-[600px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROMO SLIDER -->
+    <section id="tab-promo" class="admin-panel hidden grid lg:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 h-fit">
+        <h3 class="font-extrabold text-blue-950 text-sm">Pengaturan Slider</h3>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Efek Transisi (15 Efek)</label>
+          <select id="promo-effect-select" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-blue-600">
+            <option value="fade">Fade</option>
+            <option value="zoom-in">Zoom In</option>
+            <option value="zoom-out">Zoom Out</option>
+            <option value="slide-left">Slide Left</option>
+            <option value="slide-right">Slide Right</option>
+            <option value="slide-up">Slide Up</option>
+            <option value="slide-down">Slide Down</option>
+            <option value="flip-x">Flip X</option>
+            <option value="flip-y">Flip Y</option>
+            <option value="rotate-in">Rotate In</option>
+            <option value="blur-fade">Blur Fade</option>
+            <option value="ken-burns-left">Ken Burns Left</option>
+            <option value="ken-burns-right">Ken Burns Right</option>
+            <option value="swing">Swing</option>
+            <option value="pulse-bounce">Pulse Bounce</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Durasi Per Slide (detik)</label>
+          <input id="promo-duration-input" type="number" min="2" max="20" value="4" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <button id="save-promo-settings-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs transition">Simpan Pengaturan Slider</button>
+
+        <hr class="my-3" />
+        <h3 class="font-extrabold text-blue-950 text-sm">Tambah Slide Baru</h3>
+        <input id="slide-caption" type="text" placeholder="Teks / Caption Promo" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        <input id="slide-image" type="text" placeholder="URL Gambar (opsional)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        <button id="add-slide-btn" class="w-full bg-blue-900 hover:bg-blue-950 text-white font-bold py-2.5 rounded-xl text-xs transition">+ Tambah Slide</button>
+      </div>
+
+      <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <h3 class="font-extrabold text-blue-950 text-sm">Daftar Slide Promo</h3>
+        <div id="admin-slide-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: POP-UP SAMBUTAN -->
+    <section id="tab-popup" class="admin-panel hidden max-w-lg bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <h3 class="font-extrabold text-blue-950 text-sm">Pengaturan Pop-up Sambutan / Promo</h3>
+      <label class="flex items-center gap-2 text-sm font-semibold cursor-pointer">
+        <input id="popup-enabled" type="checkbox" class="w-4 h-4 accent-blue-900" />
+        <span>Aktifkan Pop-up saat tamu membuka katalog</span>
+      </label>
+      <div>
+        <label class="text-xs font-semibold text-slate-600">Judul Pop-up</label>
+        <input id="popup-title-input" type="text" placeholder="Promo Akhir Tahun!" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+      </div>
+      <div>
+        <label class="text-xs font-semibold text-slate-600">Isi Pesan</label>
+        <textarea id="popup-desc-input" rows="3" placeholder="Diskon spesial cetak kalender & spanduk..." class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+      </div>
+      <div>
+        <label class="text-xs font-semibold text-slate-600">URL Gambar Pop-up (opsional)</label>
+        <input id="popup-image-input" type="text" placeholder="https://..." class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+      </div>
+      <button id="save-popup-btn" class="w-full bg-blue-900 hover:bg-blue-950 text-white font-bold py-2.5 rounded-xl text-xs transition">Simpan Pengaturan Pop-up</button>
+    </section>
+
+    <!-- TAB 4: PESANAN MASUK -->
+    <section id="tab-pesanan" class="admin-panel hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <h3 class="font-extrabold text-blue-950 text-sm">Pesanan Masuk (<span id="admin-order-count">0</span>)</h3>
+      <div id="admin-order-list" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
